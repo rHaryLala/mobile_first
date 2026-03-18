@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Démo Mobile First</title>
   <style>
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -15,7 +19,12 @@
       font-family: Arial, sans-serif;
       background: #f5f7fb;
       color: #1f2937;
-      line-height: 1.5;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
     }
 
     .container {
@@ -57,13 +66,42 @@
     }
 
     .button {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       margin-top: 12px;
       padding: 10px 14px;
+      min-height: 44px;
       background: #111827;
       color: #ffffff;
       text-decoration: none;
       border-radius: 8px;
+    }
+
+    .button:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      .button:hover {
+        background: #0f172a;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 12px;
+      }
+
+      .header,
+      .card {
+        padding: 16px;
+      }
+
+      .layout {
+        gap: 12px;
+      }
     }
 
     /* Desktop and tablet enhancement */
